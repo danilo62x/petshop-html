@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    // Seed filters from URL once.
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const patch = {};
+      if (params.get('category')) patch.category = params.get('category');
+      if (params.get('species')) patch.species = params.get('species');
+      if (params.get('q')) patch.search = params.get('q');
+      if (Object.keys(patch).length && window.Shop) Shop.setProductFilters(patch);
+    })();
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+      const f = st.productFilters;
+
+      const main = document.getElementById('tx-main');
+
+      // ---- Filter bar (category + species + sort + search) ----
+      const catChip = (val, label) =>
+        '<button type="button" data-filter-cat="' + val + '" class="rounded-full border px-3.5 py-1.5 text-sm font-medium transition ' +
+        (f.category === val ? 'border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/15' : 'border-themed text-body hover:border-brand-300') + '">' + label + '</button>';
+      const cats = catChip('all', t('common.all')) + Data.PRODUCT_CATEGORIES.map((c) => catChip(c, t('categories.' + c))).join('');
+
+      const speciesOpts = ['all', 'dog', 'cat', 'other'].map((s) =>
+        '<option value="' + s + '"' + (f.species === s ? ' selected' : '') + '>' + (s === 'all' ? t('shop.allSpecies') : t('species.' + s)) + '</option>'
+      ).join('');
+      const sortOpts = [['relevance', t('shop.sort.relevance')], ['price-asc', t('shop.sort.priceAsc')], ['price-desc', t('shop.sort.priceDesc')], ['name', t('shop.sort.name')]]
+        .map((o) => '<option value="' + o[0] + '"' + (f.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('');
+
+      const select = 'h-10 rounded-lg border border-themed bg-transparent px-3 text-sm text-body outline-none focus:border-brand-300 focus-ring';
+
+      const filtered = Query.filterProducts(st.products, f);
+
+      const filterBar =
+        '<div class="surface-card mb-8 rounded-2xl border p-4"><div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">' +
+        '<div class="relative max-w-sm flex-1"><span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">' + icon('search', { size: 18 }) + '</span><input type="search" data-filter-search value="' + (f.search || '') + '" placeholder="' + t('shop.searchPlaceholder') + '" class="h-10 w-full rounded-lg border border-themed bg-transparent pl-10 pr-3 text-sm text-body outline-none focus:border-brand-300 focus-ring"/></div>' +
+        '<div class="flex flex-wrap items-center gap-3"><select data-filter-species class="' + select + '">' + speciesOpts + '</select><select data-filter-sort class="' + select + '">' + sortOpts + '</select></div></div>' +
+        '<div class="mt-4 flex flex-wrap gap-2">' + cats + '</div></div>';
+
+      const grid = filtered.length
+        ? '<div class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">' + filtered.map((p) => UI.productCard(p)).join('') + '</div>'
+        : UI.emptyState({ icon: 'search', title: t('shop.emptyTitle'), description: t('shop.emptyDesc') });
+
+      main.innerHTML =
+        '<div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">' +
+        '<div class="mb-2">' + UI.breadcrumb([{ label: t('nav.home'), href: 'index.html' }, { label: t('shop.title') }]) + '</div>' +
+        '<h1 class="text-3xl font-bold text-heading">' + t('shop.title') + '</h1>' +
+        '<p class="mt-2 text-muted">' + t('shop.subtitle') + '</p>' +
+        '<div class="mt-8">' + filterBar + '</div>' +
+        '<p class="mb-5 text-sm text-muted">' + t('shop.resultsCount', { count: filtered.length }) + '</p>' +
+        grid + '</div>';
+
+      // Wire filter controls.
+      main.querySelectorAll('[data-filter-cat]').forEach((b) =>
+        b.addEventListener('click', () => { Shop.setProductFilters({ category: b.getAttribute('data-filter-cat') }); renderPage(); })
+      );
+      const sp = main.querySelector('[data-filter-species]');
+      sp && sp.addEventListener('change', () => { Shop.setProductFilters({ species: sp.value }); renderPage(); });
+      const so = main.querySelector('[data-filter-sort]');
+      so && so.addEventListener('change', () => { Shop.setProductFilters({ sort: so.value }); renderPage(); });
+      const se = main.querySelector('[data-filter-search]');
+      se && se.addEventListener('input', () => {
+        Shop.setProductFilters({ search: se.value });
+        renderPage();
+        const again = document.querySelector('[data-filter-search]');
+        if (again) { again.focus(); const v = again.value; again.setSelectionRange(v.length, v.length); }
+      });
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

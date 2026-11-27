@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let view = 'day';
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+      const appts = view === 'day' ? Query.todaysAppointments(st.appointments) : Query.weekAppointments(st.appointments, 7);
+      const total = appts.reduce((s, a) => s + a.price, 0);
+
+      const toggle = (val, label) =>
+        '<button type="button" data-view="' + val + '" class="h-9 rounded-lg px-4 text-sm font-medium transition ' + (view === val ? 'bg-brand-500 text-white' : 'text-body hover:bg-gray-100 dark:hover:bg-gray-800') + '">' + label + '</button>';
+
+      const list = appts.length
+        ? '<div class="space-y-3">' + appts.map((a) => UI.appointmentRow(a, { actions: true })).join('') + '</div>'
+        : UI.emptyState({ icon: 'calendar', title: t('agenda.empty'), description: t('agenda.emptyDesc') });
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({
+          title: t('agenda.title'),
+          subtitle: t('agenda.subtitle'),
+          action: '<div class="inline-flex items-center gap-1 rounded-lg border border-themed p-1">' + toggle('day', t('agenda.dayView')) + toggle('week', t('agenda.weekView')) + '</div>',
+        }) +
+        '<div class="surface-card mb-6 flex items-center justify-between rounded-2xl border p-5"><div><p class="text-sm text-muted">' + (view === 'day' ? t('agenda.dayView') : t('agenda.weekView')) + '</p><p class="text-2xl font-bold text-heading">' + appts.length + '</p></div><div class="text-right"><p class="text-sm text-muted">' + t('agenda.total') + '</p><p class="text-2xl font-bold text-brand-600 dark:text-brand-400">' + UI.fmt(total) + '</p></div></div>' +
+        list;
+
+      document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.getAttribute('data-view'); renderPage(); }));
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

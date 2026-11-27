@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let activeTab = 0;
+    const notifPrefs = { email: true, push: false, reminders: true, marketing: false };
+
+    const FIELD = 'h-11 w-full rounded-lg border border-themed bg-transparent px-3 text-sm text-body outline-none focus:border-brand-300 focus-ring';
+
+    function profileTab() {
+      const t = UI.t, u = Auth.getUser() || {};
+      const wrap = (label, el) => '<div>' + (label ? '<label class="mb-1.5 block text-sm font-medium text-heading">' + label + '</label>' : '') + el + '</div>';
+      return '<form data-profile-form class="surface-card max-w-xl space-y-4 rounded-2xl border p-6">' +
+        wrap(t('settings.profile.name'), '<input name="name" value="' + (u.name || '') + '" class="' + FIELD + '"/>') +
+        wrap(t('settings.profile.email'), '<input name="email" type="email" value="' + (u.email || '') + '" class="' + FIELD + '"/>') +
+        wrap(t('settings.profile.phone'), '<input name="phone" value="' + (u.phone || '') + '" class="' + FIELD + '"/>') +
+        '<button type="submit" class="h-11 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white transition hover:bg-brand-600">' + t('settings.profile.save') + '</button></form>';
+    }
+
+    function businessTab() {
+      const t = UI.t, u = Auth.getUser() || {};
+      const wrap = (label, el) => '<div>' + '<label class="mb-1.5 block text-sm font-medium text-heading">' + label + '</label>' + el + '</div>';
+      return '<form data-business-form class="surface-card max-w-xl space-y-4 rounded-2xl border p-6">' +
+        wrap(t('settings.business.name'), '<input name="business" value="' + (u.business || '') + '" class="' + FIELD + '"/>') +
+        wrap(t('settings.business.address'), '<input name="address" value="' + t('contact.addressValue') + '" class="' + FIELD + '"/>') +
+        '<div class="grid grid-cols-2 gap-4">' + wrap(t('settings.business.openTime'), '<input name="open" type="time" value="08:00" class="' + FIELD + '"/>') + wrap(t('settings.business.closeTime'), '<input name="close" type="time" value="19:00" class="' + FIELD + '"/>') + '</div>' +
+        '<button type="submit" class="h-11 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white transition hover:bg-brand-600">' + t('settings.business.save') + '</button></form>';
+    }
+
+    function notificationsTab() {
+      const t = UI.t;
+      const keys = ['email', 'push', 'reminders', 'marketing'];
+      const rows = keys.map((k) =>
+        '<div class="flex items-center justify-between border-b border-themed py-4 last:border-0"><div><p class="text-sm font-medium text-heading">' + t('settings.notifications.' + k) + '</p><p class="text-xs text-muted">' + t('settings.notifications.' + k + 'Desc') + '</p></div>' + UI.switchToggle(notifPrefs[k], 'data-notif="' + k + '"') + '</div>'
+      ).join('');
+      return '<div class="surface-card max-w-xl rounded-2xl border p-6">' + rows + '</div>';
+    }
+
+    function tabContent(i) {
+      return i === 0 ? profileTab() : i === 1 ? businessTab() : notificationsTab();
+    }
+
+    window.renderPage = function () {
+      const t = UI.t;
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('settings.title'), subtitle: t('settings.subtitle') }) +
+        UI.tabs([
+          { label: t('settings.tabs.profile'), icon: 'user', content: tabContent(0) },
+          { label: t('settings.tabs.business'), icon: 'briefcase', content: tabContent(1) },
+          { label: t('settings.tabs.notifications'), icon: 'bell', content: tabContent(2) },
+        ], activeTab);
+      wire();
+    };
+
+    function wire() {
+      const t = UI.t;
+      const pf = document.querySelector('[data-profile-form]');
+      pf && pf.addEventListener('submit', (e) => { e.preventDefault(); Auth.updateProfile({ name: pf.name.value, email: pf.email.value, phone: pf.phone.value }); UI.notify(t('settings.profile.saved'), 'success'); Layout.updateTopbar(); });
+      const bf = document.querySelector('[data-business-form]');
+      bf && bf.addEventListener('submit', (e) => { e.preventDefault(); Auth.updateProfile({ business: bf.business.value }); UI.notify(t('settings.business.saved'), 'success'); });
+      document.querySelectorAll('[data-notif]').forEach((el) => el.addEventListener('click', () => {
+        const k = el.getAttribute('data-notif');
+        notifPrefs[k] = !notifPrefs[k];
+        renderPage();
+        UI.notify(t('settings.notifications.saved'), 'success');
+      }));
+    }
+
+    window.onTabChange = function (i) { activeTab = i; renderPage(); };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

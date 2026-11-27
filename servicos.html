@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+      const main = document.getElementById('tx-main');
+
+      const svcCards = st.services.map((s) => UI.serviceCard(s)).join('');
+
+      const steps = ['choose', 'schedule', 'enjoy'];
+      const stepIcons = { choose: 'paw', schedule: 'calendar', enjoy: 'smile' };
+      const stepCards = steps.map((s, i) =>
+        '<div class="text-center"><span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 dark:bg-brand-500/15">' + icon(stepIcons[s], { size: 26 }) + '</span><div class="mt-2 text-xs font-semibold text-brand-500">' + t('common.step') + ' ' + (i + 1) + '</div><h3 class="mt-1 text-lg font-semibold text-heading">' + t('services.steps.' + s + '.title') + '</h3><p class="mt-2 text-sm text-muted">' + t('services.steps.' + s + '.text') + '</p></div>'
+      ).join('');
+
+      main.innerHTML =
+        '<section class="border-b border-themed surface-card"><div class="mx-auto max-w-7xl px-4 py-14 text-center sm:px-6 lg:px-8"><h1 class="text-4xl font-bold text-heading">' + t('services.title') + '</h1><p class="mx-auto mt-3 max-w-2xl text-muted">' + t('services.subtitle') + '</p></div></section>' +
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">' + svcCards + '</div></section>' +
+        '<section class="border-y border-themed surface-card"><div class="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8"><h2 class="text-center text-3xl font-bold text-heading">' + t('services.howTitle') + '</h2><div class="mt-12 grid gap-10 md:grid-cols-3">' + stepCards + '</div><div class="mt-12 text-center"><a href="agendar.html" class="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 px-7 text-sm font-semibold text-white transition hover:bg-brand-600">' + t('services.book') + icon('arrow-right', { size: 17 }) + '</a></div></div></section>';
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+
+      // ===== Hero =====
+      const stats = [
+        { value: '12k+', key: 'statsPets' },
+        { value: '4.9', key: 'statsRating' },
+        { value: '14', key: 'statsYears' },
+      ];
+      const statCards = stats.map((s) =>
+        '<div class="text-center"><p class="text-2xl font-bold text-heading sm:text-3xl">' + s.value + '</p><p class="mt-1 text-xs text-muted">' + t('home.' + s.key) + '</p></div>'
+      ).join('');
+      const hero =
+        '<section class="relative overflow-hidden border-b border-themed"><div class="absolute inset-0 -z-10"><div class="absolute -top-40 right-0 h-[28rem] w-[28rem] rounded-full bg-brand-200/40 blur-3xl dark:bg-brand-500/10"></div></div>' +
+        '<div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">' +
+        '<div><span class="inline-flex items-center gap-2 rounded-full border border-themed surface-card px-3 py-1 text-xs font-medium text-brand-600"><span class="h-1.5 w-1.5 rounded-full bg-brand-500"></span>' + t('home.heroBadge') + '</span>' +
+        '<h1 class="mt-6 text-4xl font-bold tracking-tight text-heading sm:text-5xl">' + t('home.heroTitle') + '</h1>' +
+        '<p class="mt-5 max-w-xl text-lg text-muted">' + t('home.heroSubtitle') + '</p>' +
+        '<div class="mt-8 flex flex-col gap-3 sm:flex-row">' +
+        '<a href="loja.html" class="flex h-12 items-center justify-center gap-2 rounded-lg bg-brand-500 px-6 text-sm font-semibold text-white shadow-theme-md transition hover:bg-brand-600">' + icon('shopping-cart', { size: 18 }) + t('home.heroShop') + '</a>' +
+        '<a href="agendar.html" class="flex h-12 items-center justify-center gap-2 rounded-lg border border-themed surface-card px-6 text-sm font-semibold text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + icon('calendar', { size: 18 }) + t('home.heroBook') + '</a></div>' +
+        '<div class="mt-10 grid max-w-md grid-cols-3 gap-4">' + statCards + '</div></div>' +
+        '<div class="relative"><img src="' + Data.petImage('hero', 720) + '" alt="" class="aspect-[4/3] w-full rounded-3xl object-cover shadow-theme-xl"/>' +
+        '<div class="surface-card absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl border p-4 shadow-theme-lg"><span class="flex h-11 w-11 items-center justify-center rounded-xl bg-success-50 text-success-600 dark:bg-success-500/15">' + icon('shield-check', { size: 22 }) + '</span><div><p class="text-sm font-semibold text-heading">' + t('home.cardTitle') + '</p><p class="text-xs text-muted">' + t('home.cardDesc') + '</p></div></div></div>' +
+        '</div></section>';
+
+      // ===== Categories =====
+      const catCards = Data.PRODUCT_CATEGORIES.map((c) =>
+        '<a href="loja.html?category=' + c + '" class="surface-card group flex flex-col items-center gap-3 rounded-2xl border p-5 text-center transition hover:shadow-theme-md hover:-translate-y-0.5"><span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-500 transition group-hover:bg-brand-500 group-hover:text-white dark:bg-brand-500/15">' + icon(Data.CATEGORY_ICONS[c], { size: 26 }) + '</span><span class="text-sm font-semibold text-heading">' + t('categories.' + c) + '</span></a>'
+      ).join('');
+      const categories =
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><h2 class="text-3xl font-bold text-heading">' + t('home.categoriesTitle') + '</h2><p class="mt-3 text-muted">' + t('home.categoriesSubtitle') + '</p></div><div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">' + catCards + '</div></section>';
+
+      // ===== Featured products =====
+      const featured = Query.bestSellers(st.products, 4).map((p) => UI.productCard(p)).join('');
+      const featuredSection =
+        '<section class="border-y border-themed surface-card"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="flex items-end justify-between"><div><h2 class="text-3xl font-bold text-heading">' + t('home.featuredTitle') + '</h2><p class="mt-3 text-muted">' + t('home.featuredSubtitle') + '</p></div><a href="loja.html" class="hidden text-sm font-medium text-brand-600 hover:text-brand-700 sm:flex sm:items-center sm:gap-1">' + t('common.viewAll') + icon('arrow-right', { size: 15 }) + '</a></div><div class="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">' + featured + '</div></div></section>';
+
+      // ===== Services =====
+      const svcCards = st.services.slice(0, 6).map((s) => UI.serviceCard(s)).join('');
+      const services =
+        '<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><div class="mx-auto max-w-2xl text-center"><h2 class="text-3xl font-bold text-heading">' + t('home.servicesTitle') + '</h2><p class="mt-3 text-muted">' + t('home.servicesSubtitle') + '</p></div><div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">' + svcCards + '</div></section>';
+
+      // ===== Testimonials =====
+      const tdata = [
+        { key: 'testimonial1', pet: 'Thor', seed: '1' },
+        { key: 'testimonial2', pet: 'Bidu', seed: '3' },
+        { key: 'testimonial3', pet: 'Mel', seed: '4' },
+      ];
+      const tCards = tdata.map((d) =>
+        '<div class="surface-card rounded-2xl border p-6"><div class="flex gap-1 text-warning-500">' + icon('star', { size: 16, className: 'fill-current' }).repeat(5) + '</div><p class="mt-4 text-sm text-body">"' + t('home.' + d.key) + '"</p><div class="mt-5 flex items-center gap-3">' + UI.avatar({ src: Data.petImage(d.seed, 96), name: d.pet, size: 'sm' }) + '<p class="text-sm font-medium text-heading">' + t('home.tutorOf', { pet: d.pet }) + '</p></div></div>'
+      ).join('');
+      const testimonials =
+        '<section class="border-y border-themed surface-card"><div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"><h2 class="text-center text-3xl font-bold text-heading">' + t('home.testimonialsTitle') + '</h2><div class="mt-10 grid gap-6 md:grid-cols-3">' + tCards + '</div></div></section>';
+
+      // ===== CTA =====
+      const cta =
+        '<section class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8"><div class="overflow-hidden rounded-3xl bg-brand-500 px-6 py-14 text-center"><h2 class="text-3xl font-bold text-white">' + t('home.ctaTitle') + '</h2><p class="mx-auto mt-3 max-w-xl text-brand-50">' + t('home.ctaSubtitle') + '</p><div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"><a href="agendar.html" class="inline-flex h-12 items-center justify-center rounded-lg bg-white px-6 text-sm font-semibold text-brand-600 transition hover:bg-brand-50">' + t('home.ctaBook') + '</a><a href="loja.html" class="inline-flex h-12 items-center justify-center rounded-lg border border-white/40 px-6 text-sm font-semibold text-white transition hover:bg-white/10">' + t('home.ctaShop') + '</a></div></div></section>';
+
+      document.getElementById('tx-main').innerHTML = hero + categories + featuredSection + services + testimonials + cta;
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

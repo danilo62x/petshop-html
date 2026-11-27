@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+
+      const rows = st.pets.map((p) => {
+        const tutor = st.tutors.find((tt) => tt.id === p.tutorId);
+        const records = Query.petHistory(st.records, p.id);
+        return {
+          id: p.id,
+          name: p.name,
+          breed: p.breed,
+          species: p.species,
+          photoSeed: p.photoSeed,
+          tutor: tutor ? tutor.name : '—',
+          age: Data.petAgeYears(p.birthdate),
+          ageLabel: UI.petAgeLabel(p.birthdate),
+          weight: p.weight,
+          allergies: p.allergies,
+          recordCount: records.length,
+        };
+      });
+
+      const columns = [
+        { key: 'name', header: t('pets.columns.pet'), render: (r) =>
+          '<a href="app-prontuario.html?id=' + r.id + '" class="flex items-center gap-3 group"><img src="' + Data.petImage(r.photoSeed, 80) + '" class="h-10 w-10 rounded-full object-cover" alt="' + r.name + '"/><div><p class="font-medium text-heading group-hover:text-brand-600">' + r.name + ' ' + UI.speciesIcon(r.species, { size: 13, className: 'inline text-muted' }) + '</p><p class="text-xs text-muted">' + r.breed + '</p></div></a>' },
+        { key: 'tutor', header: t('pets.columns.tutor') },
+        { key: 'age', header: t('pets.columns.age'), render: (r) => r.ageLabel },
+        { key: 'weight', header: t('pets.columns.weight'), render: (r) => r.weight + ' kg' },
+        { key: 'allergies', header: t('pets.columns.allergies'), sortable: false, render: (r) =>
+          r.allergies.length ? r.allergies.map((a) => UI.badge(a, 'error')).join(' ') : '<span class="text-muted">—</span>' },
+        { header: t('pets.columns.actions'), sortable: false, render: (r) =>
+          '<a href="app-prontuario.html?id=' + r.id + '" class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-themed px-3 text-xs font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + icon('clipboard', { size: 14 }) + t('pets.record') + '</a>' },
+      ];
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('appNav.pets'), subtitle: t('pets.subtitle') }) +
+        UI.dataTable({ id: 'pets-table', columns: columns, rows: rows, pageSize: 8, searchKeys: ['name', 'breed', 'tutor'] });
+
+      UI.renderTable('pets-table');
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

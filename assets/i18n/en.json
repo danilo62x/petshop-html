@@ -1,0 +1,487 @@
+{
+  "brand": "Pet Vida",
+  "common": {
+    "search": "Search",
+    "noResults": "No results found",
+    "previous": "Previous",
+    "next": "Next",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "viewAll": "View all",
+    "viewDetails": "View details",
+    "close": "Close",
+    "confirm": "Confirm",
+    "back": "Back",
+    "continue": "Continue",
+    "theme": "Theme",
+    "loading": "Loading...",
+    "all": "All",
+    "minutes": "min",
+    "step": "Step",
+    "new": "New",
+    "bestseller": "Bestseller",
+    "showing": "Showing {{from}}–{{to}} of {{total}}"
+  },
+  "nav": {
+    "home": "Home",
+    "shop": "Shop",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "cart": "Cart",
+    "login": "Sign in",
+    "register": "Sign up",
+    "book": "Book",
+    "dashboard": "Dashboard"
+  },
+  "appNav": {
+    "main": "Main",
+    "clinic": "Clinic",
+    "store": "Store",
+    "account": "Account",
+    "dashboard": "Dashboard",
+    "agenda": "Schedule",
+    "pets": "Pets",
+    "products": "Products & Stock",
+    "orders": "Orders",
+    "settings": "Settings",
+    "collapse": "Collapse",
+    "logout": "Log out",
+    "searchPlaceholder": "Search pets, products, orders...",
+    "notifications": "Notifications",
+    "proTitle": "PRO Plan",
+    "proDesc": "Advanced reports and automatic reminders",
+    "viewPlans": "View plans"
+  },
+  "notifications": {
+    "newAppointment": "New appointment: {{name}}",
+    "lowStock": "Low stock: {{name}}",
+    "newOrder": "New order: {{name}}"
+  },
+  "cookie": {
+    "title": "We use cookies",
+    "desc": "We use cookies to improve your browsing experience.",
+    "policy": "Privacy policy",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  "species": {
+    "all": "All pets",
+    "dog": "Dogs",
+    "cat": "Cats",
+    "other": "Others"
+  },
+  "categories": {
+    "racao": "Food",
+    "petiscos": "Treats",
+    "higiene": "Hygiene",
+    "brinquedos": "Toys",
+    "acessorios": "Accessories",
+    "medicamentos": "Medicine"
+  },
+  "stock": {
+    "in": "{{count}} in stock",
+    "low": "Low stock ({{count}})",
+    "out": "Out of stock"
+  },
+  "appointments": {
+    "statuses": {
+      "scheduled": "Scheduled",
+      "in_progress": "In progress",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    }
+  },
+  "orders": {
+    "title": "Orders",
+    "subtitle": "Track your store orders",
+    "columns": {
+      "code": "Order",
+      "customer": "Customer",
+      "date": "Date",
+      "items": "Items",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "fulfillment": "Fulfillment",
+    "fulfillments": {
+      "delivery": "Home delivery",
+      "pickup": "Store pickup"
+    },
+    "detailTitle": "Order {{code}}",
+    "item": "Item",
+    "qty": "Qty",
+    "unitPrice": "Unit price",
+    "lineTotal": "Subtotal",
+    "total": "Total"
+  },
+  "home": {
+    "heroBadge": "Everything for your best friend",
+    "heroTitle": "Pet store and veterinary clinic in one place",
+    "heroSubtitle": "Food, accessories, grooming and veterinary care with love. Shop online or book a service.",
+    "heroShop": "Go shopping",
+    "heroBook": "Book a service",
+    "statsPets": "Pets cared for",
+    "statsRating": "Average rating",
+    "statsYears": "Years of experience",
+    "cardTitle": "Certified veterinarians",
+    "cardDesc": "A specialized, caring team",
+    "categoriesTitle": "Shop categories",
+    "categoriesSubtitle": "Find everything your pet needs",
+    "featuredTitle": "Featured products",
+    "featuredSubtitle": "Our store favorites",
+    "servicesTitle": "Our services",
+    "servicesSubtitle": "Bath, grooming, checkups and vaccination",
+    "testimonialsTitle": "What pet owners say",
+    "testimonial1": "Flawless service! Thor loved the bath and the team is very attentive.",
+    "testimonial2": "I always buy Bidu's food here. Fast delivery and fair prices.",
+    "testimonial3": "Mel's checkup was very thorough. Highly recommend!",
+    "tutorOf": "{{pet}}'s owner",
+    "ctaTitle": "Take care of your pet today",
+    "ctaSubtitle": "Book a service or shop with fast delivery.",
+    "ctaBook": "Book now",
+    "ctaShop": "Visit the shop"
+  },
+  "shop": {
+    "title": "Shop",
+    "subtitle": "Curated products for dogs, cats and other pets",
+    "searchPlaceholder": "Search product or brand...",
+    "allSpecies": "All species",
+    "resultsCount": "{{count}} product(s)",
+    "emptyTitle": "No products found",
+    "emptyDesc": "Try adjusting your search or filters.",
+    "sort": {
+      "relevance": "Relevance",
+      "priceAsc": "Lowest price",
+      "priceDesc": "Highest price",
+      "name": "Name (A–Z)"
+    }
+  },
+  "product": {
+    "added": "Product added to cart!",
+    "addToCart": "Add to cart",
+    "goToCart": "Go to cart",
+    "notFound": "Product not found",
+    "backToShop": "Back to shop",
+    "related": "You may also like",
+    "benefitDelivery": "Fast delivery",
+    "benefitOriginal": "Genuine product",
+    "benefitReturn": "Easy returns"
+  },
+  "services": {
+    "title": "Our services",
+    "subtitle": "Bath, grooming, checkups and vaccination by qualified professionals.",
+    "book": "Book",
+    "howTitle": "How it works",
+    "steps": {
+      "choose": { "title": "Choose the service", "text": "Pick the right service for your pet." },
+      "schedule": { "title": "Pick a time", "text": "Choose the pet, date and best time." },
+      "enjoy": { "title": "Bring your pet", "text": "Just show up at your appointment and relax." }
+    }
+  },
+  "booking": {
+    "title": "Book a service",
+    "subtitle": "Follow the steps to complete your booking",
+    "steps": {
+      "service": "Service",
+      "pet": "Pet",
+      "datetime": "Date & time",
+      "confirm": "Confirmation"
+    },
+    "chooseService": "Choose the service",
+    "choosePet": "Choose the pet",
+    "chooseDate": "Choose the date",
+    "chooseTime": "Available times",
+    "selectDateFirst": "Select a date to see available times",
+    "summary": "Summary",
+    "summaryService": "Service",
+    "summaryPet": "Pet",
+    "summaryDate": "Date",
+    "summaryTime": "Time",
+    "summaryDuration": "Duration",
+    "summaryTotal": "Total",
+    "confirmButton": "Confirm booking",
+    "successTitle": "Booking confirmed!",
+    "successDesc": "We sent the details to your email. See you soon!",
+    "goShop": "Go shopping",
+    "bookAnother": "Book another service",
+    "created": "Booking created successfully!"
+  },
+  "cart": {
+    "title": "Cart",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "shipping": "Shipping",
+    "free": "Free",
+    "total": "Total",
+    "checkout": "Checkout",
+    "clear": "Clear cart",
+    "continueShopping": "Continue shopping",
+    "startShopping": "Start shopping",
+    "emptyTitle": "Your cart is empty",
+    "emptyDesc": "Add products from the shop to continue.",
+    "freeShippingHint": "Add {{value}} more for free shipping!",
+    "checkoutNote": "Simulated payment for demo purposes.",
+    "mockNote": "Mock checkout — no real payment is processed.",
+    "orderPlaced": "Order placed successfully!",
+    "confirmedTitle": "Order confirmed!",
+    "confirmedDesc": "Your order {{code}} has been received and is being prepared."
+  },
+  "pets": {
+    "subtitle": "Registered pets, vaccines and medical records",
+    "age": "Age",
+    "weight": "Weight",
+    "tutor": "Owner",
+    "sex": "Sex",
+    "ageYears": "{{count}} year",
+    "ageYears_other": "{{count}} years",
+    "ageMonths": "{{count}} month",
+    "ageMonths_other": "{{count}} months",
+    "sexes": { "male": "Male", "female": "Female" },
+    "columns": {
+      "pet": "Pet",
+      "tutor": "Owner",
+      "age": "Age",
+      "weight": "Weight",
+      "allergies": "Allergies",
+      "actions": "Actions"
+    },
+    "view": "View profile",
+    "record": "Record",
+    "allergiesTitle": "Allergies",
+    "conditions": "Conditions / notes",
+    "vaccines": "Vaccines",
+    "openRecord": "Open record ({{count}})"
+  },
+  "record": {
+    "title": "Medical record",
+    "notFound": "Pet not found",
+    "allergyAlert": "Allergies:",
+    "noAllergies": "No allergies on record",
+    "tabs": {
+      "consults": "Consultations",
+      "vaccines": "Vaccines"
+    },
+    "timeline": {
+      "title": "Consultation history",
+      "empty": "No consultations recorded",
+      "emptyDesc": "Clinical notes will appear here."
+    }
+  },
+  "evolution": {
+    "newTitle": "New consultation",
+    "complaint": "Complaint / reason",
+    "complaintPlaceholder": "Reason for the visit reported by the owner",
+    "exam": "Physical exam",
+    "examPlaceholder": "Clinical findings (mucosa, temperature, auscultation...)",
+    "diagnosis": "Diagnosis",
+    "diagnosisPlaceholder": "Diagnosis or clinical suspicion",
+    "prescription": "Prescription / plan",
+    "prescriptionPlaceholder": "Medication, recommendations and follow-up",
+    "weight": "Weight (kg)",
+    "save": "Save consultation",
+    "saved": "Consultation recorded!",
+    "draftHint": "Draft saved automatically",
+    "errors": {
+      "complaint": "Enter the complaint",
+      "diagnosis": "Enter the diagnosis",
+      "prescription": "Enter the plan"
+    }
+  },
+  "vaccines": {
+    "title": "Vaccination card",
+    "applied": "Applied on",
+    "next": "Next dose",
+    "nextDose": "Up to date",
+    "overdue": "Overdue",
+    "vet": "Veterinarian",
+    "batch": "Batch",
+    "empty": "No vaccines recorded",
+    "emptyDesc": "Applied vaccines will appear on the card."
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Access the store and clinic management",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Manage your pet store and veterinary clinic",
+    "name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "remember": "Remember me",
+    "forgot": "Forgot password?",
+    "loginCta": "Sign in",
+    "registerCta": "Create account",
+    "loggingIn": "Signing in...",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "loginError": "Could not sign in. Please check your details.",
+    "loginSuccess": "Signed in successfully!",
+    "registerSuccess": "Account created successfully!",
+    "demoTitle": "Demo account",
+    "demoHint": "Any email and password also works."
+  },
+  "about": {
+    "title": "About us",
+    "subtitle": "Caring for dogs, cats and their owners since 2010.",
+    "missionText": "We combine a full pet store with a trusted veterinary clinic, offering quality products and warm, professional care for your best friend's wellbeing.",
+    "valuesTitle": "Our values",
+    "value1Title": "Love for animals",
+    "value1Text": "We treat every pet as our own.",
+    "value2Title": "Veterinary care",
+    "value2Text": "Certified clinical team and modern facilities.",
+    "value3Title": "Trust",
+    "value3Text": "Over a decade by families' side.",
+    "statsYears": "Years of history",
+    "statsPets": "Pets cared for",
+    "statsRating": "Rating"
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "We're here to answer your questions.",
+    "formTitle": "Send a message",
+    "infoTitle": "Contact information",
+    "address": "Address",
+    "addressValue": "Av. dos Animais, 1000 — São Paulo, SP",
+    "phone": "Phone",
+    "phoneValue": "+55 11 4000-2000",
+    "email": "Email",
+    "emailValue": "contato@petvida.com",
+    "hours": "Opening hours",
+    "hoursValue": "Mon to Sat, 8am to 7pm",
+    "name": "Name",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Message sent! We'll get back to you soon.",
+    "errors": {
+      "name": "Enter your name",
+      "email": "Enter a valid email",
+      "message": "Write your message"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Hi, {{name}}! Here's your store and clinic overview.",
+    "kpis": {
+      "revenue": "Total revenue",
+      "today": "Appointments today",
+      "petsAttended": "Pets attended",
+      "productsSold": "Products sold"
+    },
+    "salesTitle": "Sales over period",
+    "legendSales": "Revenue",
+    "byServiceTitle": "By service",
+    "todayTitle": "Today's schedule",
+    "noToday": "No appointments today.",
+    "lowStockTitle": "Low stock",
+    "noLowStock": "All products have healthy stock.",
+    "bestSellersTitle": "Best sellers",
+    "unitsSold": "{{count}} units"
+  },
+  "agenda": {
+    "title": "Schedule",
+    "subtitle": "Baths, grooming, checkups and vaccines for the day and week",
+    "dayView": "Day",
+    "weekView": "Week",
+    "total": "Total",
+    "record": "Record",
+    "start": "Start",
+    "complete": "Complete",
+    "startedToast": "Service started.",
+    "completedToast": "Service completed.",
+    "empty": "No appointments in this period",
+    "emptyDesc": "Appointments will appear here."
+  },
+  "products": {
+    "title": "Products & Stock",
+    "subtitle": "Manage the store catalog and stock",
+    "new": "New product",
+    "newTitle": "Create product",
+    "editTitle": "Edit product",
+    "columns": {
+      "product": "Product",
+      "category": "Category",
+      "price": "Price",
+      "stock": "Stock",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "fields": {
+      "name": "Product name",
+      "brand": "Brand",
+      "category": "Category",
+      "species": "Species",
+      "price": "Price",
+      "stock": "Stock",
+      "reorderLevel": "Reorder level",
+      "description": "Description"
+    },
+    "created": "Product created!",
+    "updated": "Product updated!",
+    "errors": {
+      "name": "Enter the name",
+      "brand": "Enter the brand",
+      "price": "Enter a valid price",
+      "stock": "Enter the stock"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage your profile and business preferences",
+    "tabs": {
+      "profile": "Profile",
+      "business": "Store / Clinic",
+      "notifications": "Notifications"
+    },
+    "profile": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "save": "Save changes",
+      "saved": "Profile updated!"
+    },
+    "business": {
+      "name": "Business name",
+      "address": "Address",
+      "openTime": "Opening",
+      "closeTime": "Closing",
+      "save": "Save",
+      "saved": "Business details updated!"
+    },
+    "notifications": {
+      "email": "Email notifications",
+      "emailDesc": "Get alerts for new appointments and orders",
+      "push": "Push notifications",
+      "pushDesc": "Real-time browser alerts",
+      "reminders": "Service reminders",
+      "remindersDesc": "Send a reminder to the owner before the appointment",
+      "marketing": "News and promotions",
+      "marketingDesc": "Receive tips and offers from the platform",
+      "saved": "Preferences saved!"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "desc": "The page you're looking for doesn't exist or was moved.",
+    "home": "Back home",
+    "dashboard": "Go to dashboard"
+  },
+  "footer": {
+    "tagline": "Pet store and veterinary clinic for your best friend's wellbeing.",
+    "shop": "Shop",
+    "company": "Company",
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "rights": "All rights reserved."
+  }
+}

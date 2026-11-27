@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let activeTab = 0;
+
+    function petId() {
+      return Number(new URLSearchParams(window.location.search).get('id'));
+    }
+
+    function consultsTab(pet) {
+      const st = Shop.get();
+      const records = Query.petHistory(st.records, pet.id);
+      const draft = Shop.getEvolutionDraft(pet.id);
+      return UI.evolutionForm(pet.id, draft) +
+        '<h3 class="mb-4 mt-8 text-base font-semibold text-heading">' + UI.t('record.timeline.title') + '</h3>' +
+        UI.medicalRecordTimeline(records);
+    }
+
+    function vaccinesTab(pet) {
+      const st = Shop.get();
+      const vaccines = Query.petVaccines(st.vaccines, pet.id);
+      return '<h3 class="mb-4 text-base font-semibold text-heading">' + UI.t('vaccines.title') + '</h3>' + UI.vaccineTimeline(vaccines);
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+      const pet = st.pets.find((p) => p.id === petId());
+
+      if (!pet) {
+        document.getElementById('page').innerHTML =
+          UI.emptyState({ icon: 'paw', title: t('record.notFound'), action: '<a href="app-pets.html" class="inline-flex h-11 items-center rounded-lg bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600">' + t('appNav.pets') + '</a>' });
+        return;
+      }
+
+      const tutor = st.tutors.find((tt) => tt.id === pet.tutorId);
+
+      const allergyBanner = pet.allergies.length
+        ? '<div class="mb-6 flex items-center gap-3 rounded-2xl border border-error-200 bg-error-50 p-4 dark:border-error-500/30 dark:bg-error-500/10"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-error-100 text-error-600 dark:bg-error-500/20">' + icon('alert-triangle', { size: 22 }) + '</span><div><p class="text-sm font-semibold text-error-700 dark:text-error-400">' + t('record.allergyAlert') + '</p><p class="text-sm text-error-600 dark:text-error-300">' + pet.allergies.join(', ') + '</p></div></div>'
+        : '<div class="mb-6 flex items-center gap-2 rounded-xl border border-themed bg-success-50/50 px-4 py-3 text-sm text-success-700 dark:bg-success-500/10 dark:text-success-400">' + icon('check-circle', { size: 18 }) + t('record.noAllergies') + '</div>';
+
+      const info = (label, value) => '<div><p class="text-xs text-muted">' + label + '</p><p class="text-sm font-semibold text-heading">' + value + '</p></div>';
+      const header =
+        '<div class="surface-card mb-6 flex flex-col gap-5 rounded-2xl border p-6 sm:flex-row sm:items-center">' +
+        '<img src="' + Data.petImage(pet.photoSeed, 200) + '" class="h-24 w-24 shrink-0 rounded-2xl object-cover" alt="' + pet.name + '"/>' +
+        '<div class="flex-1"><div class="flex items-center gap-2"><h2 class="text-2xl font-bold text-heading">' + pet.name + '</h2>' + UI.speciesIcon(pet.species, { size: 20, className: 'text-brand-500' }) + '</div>' +
+        '<p class="text-muted">' + pet.breed + '</p>' +
+        '<div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">' +
+        info(t('pets.age'), UI.petAgeLabel(pet.birthdate)) +
+        info(t('pets.weight'), pet.weight + ' kg') +
+        info(t('pets.sex'), t('pets.sexes.' + pet.sex)) +
+        info(t('pets.tutor'), tutor ? tutor.name : '—') +
+        '</div>' +
+        (pet.conditions.length ? '<p class="mt-4 text-sm text-muted"><span class="font-medium text-body">' + t('pets.conditions') + ':</span> ' + pet.conditions.join(', ') + '</p>' : '') +
+        '</div></div>';
+
+      const tabsHtml = UI.tabs([
+        { label: t('record.tabs.consults'), icon: 'stethoscope', content: consultsTab(pet) },
+        { label: t('record.tabs.vaccines'), icon: 'syringe', content: vaccinesTab(pet) },
+      ], activeTab);
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('record.title'), crumbs: [{ label: t('appNav.pets'), href: 'app-pets.html' }, { label: pet.name }] }) +
+        allergyBanner + header + tabsHtml;
+
+      wireEvolutionForm(pet);
+    };
+
+    function wireEvolutionForm(pet) {
+      const form = document.querySelector('[data-evolution-form]');
+      if (!form) return;
+      const persist = () => Shop.setEvolutionDraft(pet.id, {
+        complaint: form.complaint.value, exam: form.exam.value, diagnosis: form.diagnosis.value,
+        prescription: form.prescription.value, weight: form.weight.value,
+      });
+      form.querySelectorAll('textarea, input').forEach((el) => el.addEventListener('input', persist));
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const t = UI.t;
+        if (!form.complaint.value.trim()) { UI.notify(t('evolution.errors.complaint'), 'warning'); return; }
+        if (!form.diagnosis.value.trim()) { UI.notify(t('evolution.errors.diagnosis'), 'warning'); return; }
+        if (!form.prescription.value.trim()) { UI.notify(t('evolution.errors.prescription'), 'warning'); return; }
+        Shop.addEvolution({
+          petId: pet.id, vet: (Auth.getUser() && Auth.getUser().name) || 'Dra. Marina Vet',
+          complaint: form.complaint.value.trim(), exam: form.exam.value.trim(),
+          diagnosis: form.diagnosis.value.trim(), prescription: form.prescription.value.trim(),
+          weight: form.weight.value ? +form.weight.value : pet.weight,
+        });
+        Shop.clearEvolutionDraft(pet.id);
+        UI.notify(t('evolution.saved'), 'success');
+        activeTab = 0;
+        renderPage();
+      });
+    }
+
+    // Tab switching: re-render with new active tab (keeps form wiring fresh).
+    window.onTabChange = function (i) {
+      activeTab = i;
+      renderPage();
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

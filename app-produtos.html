@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let editingId = null;
+
+    function productForm(p) {
+      const t = UI.t;
+      p = p || {};
+      const field = 'h-10 w-full rounded-lg border border-themed bg-transparent px-3 text-sm text-body outline-none focus:border-brand-300 focus-ring';
+      const catOpts = Data.PRODUCT_CATEGORIES.map((c) => '<option value="' + c + '"' + (p.category === c ? ' selected' : '') + '>' + t('categories.' + c) + '</option>').join('');
+      const spOpts = ['all', 'dog', 'cat', 'other'].map((s) => '<option value="' + s + '"' + (p.species === s ? ' selected' : '') + '>' + (s === 'all' ? t('common.all') : t('species.' + s)) + '</option>').join('');
+      const wrap = (label, el) => '<div><label class="mb-1.5 block text-sm font-medium text-heading">' + label + '</label>' + el + '</div>';
+      return '<form data-product-form class="space-y-4">' +
+        wrap(t('products.fields.name'), '<input name="name" value="' + (p.name || '') + '" class="' + field + '"/>') +
+        '<div class="grid grid-cols-2 gap-4">' +
+        wrap(t('products.fields.brand'), '<input name="brand" value="' + (p.brand || '') + '" class="' + field + '"/>') +
+        wrap(t('products.fields.category'), '<select name="category" class="' + field + '">' + catOpts + '</select>') +
+        '</div>' +
+        '<div class="grid grid-cols-2 gap-4">' +
+        wrap(t('products.fields.species'), '<select name="species" class="' + field + '">' + spOpts + '</select>') +
+        wrap(t('products.fields.price'), '<input name="price" type="number" step="0.01" value="' + (p.price != null ? p.price : '') + '" class="' + field + '"/>') +
+        '</div>' +
+        '<div class="grid grid-cols-2 gap-4">' +
+        wrap(t('products.fields.stock'), '<input name="stock" type="number" value="' + (p.stock != null ? p.stock : '') + '" class="' + field + '"/>') +
+        wrap(t('products.fields.reorderLevel'), '<input name="reorderLevel" type="number" value="' + (p.reorderLevel != null ? p.reorderLevel : 10) + '" class="' + field + '"/>') +
+        '</div>' +
+        wrap(t('products.fields.description'), '<textarea name="description" rows="2" class="w-full rounded-lg border border-themed bg-transparent px-3 py-2 text-sm text-body outline-none focus:border-brand-300 focus-ring">' + (p.description || '') + '</textarea>') +
+        '</form>';
+    }
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+
+      const columns = [
+        { key: 'name', header: t('products.columns.product'), render: (r) =>
+          '<div class="flex items-center gap-3"><img src="' + Data.productImage(r.photoSeed, 80) + '" class="h-10 w-10 rounded-lg object-cover" alt=""/><div><p class="font-medium text-heading">' + r.name + '</p><p class="text-xs text-muted">' + r.brand + '</p></div></div>' },
+        { key: 'category', header: t('products.columns.category'), render: (r) => t('categories.' + r.category) },
+        { key: 'price', header: t('products.columns.price'), render: (r) => UI.fmt(r.price) },
+        { key: 'stock', header: t('products.columns.stock'), render: (r) =>
+          '<div class="flex items-center gap-2"><button type="button" data-stock-dec="' + r.id + '" class="flex h-7 w-7 items-center justify-center rounded-md border border-themed text-muted hover:text-heading">' + icon('minus', { size: 13 }) + '</button><span class="w-8 text-center font-medium text-heading">' + r.stock + '</span><button type="button" data-stock-inc="' + r.id + '" class="flex h-7 w-7 items-center justify-center rounded-md border border-themed text-muted hover:text-heading">' + icon('plus', { size: 13 }) + '</button></div>' },
+        { key: 'stock', header: t('products.columns.status'), sortable: false, render: (r) => UI.stockBadge(r) },
+        { header: t('products.columns.actions'), sortable: false, render: (r) =>
+          '<button type="button" data-edit="' + r.id + '" class="flex h-9 w-9 items-center justify-center rounded-lg border border-themed text-muted transition hover:text-brand-600">' + icon('edit', { size: 15 }) + '</button>' },
+      ];
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({
+          title: t('products.title'),
+          subtitle: t('products.subtitle'),
+          action: '<button type="button" data-new class="flex h-11 items-center gap-2 rounded-lg bg-brand-500 px-5 text-sm font-medium text-white transition hover:bg-brand-600">' + icon('plus', { size: 17 }) + t('products.new') + '</button>',
+        }) +
+        UI.dataTable({ id: 'products-table', columns: columns, rows: st.products, pageSize: 8, searchKeys: ['name', 'brand'] }) +
+        UI.modal('product-modal', { title: t('products.newTitle'), body: '<div data-modal-content></div>', footer: '<button type="button" data-modal-close class="h-10 rounded-lg border border-themed px-4 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + t('common.cancel') + '</button><button type="button" data-save class="h-10 rounded-lg bg-brand-500 px-4 text-sm font-medium text-white hover:bg-brand-600">' + t('common.save') + '</button>' });
+
+      UI.renderTable('products-table');
+
+      const page = document.getElementById('page');
+      page.querySelectorAll('[data-stock-dec]').forEach((b) => b.addEventListener('click', () => { Shop.adjustStock(Number(b.getAttribute('data-stock-dec')), -1); renderPage(); }));
+      page.querySelectorAll('[data-stock-inc]').forEach((b) => b.addEventListener('click', () => { Shop.adjustStock(Number(b.getAttribute('data-stock-inc')), 1); renderPage(); }));
+      page.querySelectorAll('[data-edit]').forEach((b) => b.addEventListener('click', () => openEditor(Number(b.getAttribute('data-edit')))));
+      page.querySelector('[data-new]').addEventListener('click', () => openEditor(null));
+      page.querySelector('[data-save]').addEventListener('click', saveProduct);
+    };
+
+    function openEditor(id) {
+      editingId = id;
+      const t = UI.t;
+      const p = id ? Shop.get().products.find((x) => x.id === id) : null;
+      const modal = document.getElementById('product-modal');
+      modal.querySelector('h2').textContent = id ? t('products.editTitle') : t('products.newTitle');
+      modal.querySelector('[data-modal-content]').innerHTML = productForm(p);
+      UI.openModal('product-modal');
+    }
+
+    function saveProduct() {
+      const t = UI.t;
+      const form = document.querySelector('[data-product-form]');
+      if (!form.name.value.trim()) { UI.notify(t('products.errors.name'), 'warning'); return; }
+      if (!form.brand.value.trim()) { UI.notify(t('products.errors.brand'), 'warning'); return; }
+      const price = +form.price.value;
+      if (!price || price <= 0) { UI.notify(t('products.errors.price'), 'warning'); return; }
+      const patch = {
+        name: form.name.value.trim(), brand: form.brand.value.trim(), category: form.category.value,
+        species: form.species.value, price: price, stock: +form.stock.value || 0,
+        reorderLevel: +form.reorderLevel.value || 10, description: form.description.value.trim(),
+      };
+      if (editingId) { Shop.updateProduct(editingId, patch); UI.notify(t('products.updated'), 'success'); }
+      else { Shop.addProduct(Object.assign({ rating: 4.5 }, patch)); UI.notify(t('products.created'), 'success'); }
+      UI.closeModal('product-modal');
+      renderPage();
+    }
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

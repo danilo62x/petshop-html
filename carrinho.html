@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="public">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let placed = null;
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon;
+      const main = document.getElementById('tx-main');
+      const items = Cart.items();
+
+      if (placed) {
+        main.innerHTML = '<div class="mx-auto max-w-2xl px-4 py-20 sm:px-6 lg:px-8"><div class="surface-card rounded-2xl border p-10 text-center"><span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-success-50 text-success-600 dark:bg-success-500/15">' + icon('check-circle', { size: 32 }) + '</span><h2 class="mt-5 text-2xl font-bold text-heading">' + t('cart.confirmedTitle') + '</h2><p class="mt-2 text-muted">' + t('cart.confirmedDesc', { code: placed.code }) + '</p><div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"><a href="loja.html" class="inline-flex h-11 items-center justify-center rounded-lg bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600">' + t('cart.continueShopping') + '</a><a href="app-pedidos.html" class="inline-flex h-11 items-center justify-center rounded-lg border border-themed px-5 text-sm font-medium text-body hover:bg-gray-50 dark:hover:bg-gray-800">' + t('orders.title') + '</a></div></div></div>';
+        return;
+      }
+
+      if (!items.length) {
+        main.innerHTML = '<div class="mx-auto max-w-2xl px-4 py-20 sm:px-6 lg:px-8">' + UI.emptyState({ icon: 'shopping-cart', title: t('cart.emptyTitle'), description: t('cart.emptyDesc'), action: '<a href="loja.html" class="inline-flex h-11 items-center rounded-lg bg-brand-500 px-5 text-sm font-medium text-white hover:bg-brand-600">' + t('cart.startShopping') + '</a>' }) + '</div>';
+        return;
+      }
+
+      const subtotal = Cart.subtotal(), shipping = Cart.shipping(), total = Cart.total();
+      const freeHint = subtotal < Cart.FREE_SHIPPING
+        ? '<p class="mb-3 rounded-lg bg-brand-50 px-3 py-2 text-xs font-medium text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">' + t('cart.freeShippingHint', { value: UI.fmt(Cart.FREE_SHIPPING - subtotal) }) + '</p>'
+        : '';
+
+      const list = items.map((l) => UI.cartItem(l)).join('');
+      const sumRow = (l, v, strong) => '<div class="flex justify-between ' + (strong ? 'text-base font-semibold text-heading' : 'text-sm text-body') + '"><span>' + l + '</span><span>' + v + '</span></div>';
+
+      main.innerHTML =
+        '<div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8"><div class="mb-6">' + UI.breadcrumb([{ label: t('nav.home'), href: 'index.html' }, { label: t('cart.title') }]) + '</div>' +
+        '<div class="flex items-center justify-between"><h1 class="text-3xl font-bold text-heading">' + t('cart.title') + '</h1><button type="button" data-clear class="flex items-center gap-1.5 text-sm font-medium text-error-600 hover:text-error-700">' + icon('trash', { size: 16 }) + t('cart.clear') + '</button></div>' +
+        '<div class="mt-8 grid gap-8 lg:grid-cols-3"><div class="space-y-4 lg:col-span-2">' + list + '</div>' +
+        '<div><div class="surface-card sticky top-24 rounded-2xl border p-6"><h2 class="text-lg font-semibold text-heading">' + t('cart.summary') + '</h2><div class="mt-5 space-y-3">' +
+        sumRow(t('cart.subtotal'), UI.fmt(subtotal)) + sumRow(t('cart.shipping'), shipping === 0 ? t('cart.free') : UI.fmt(shipping)) +
+        '<div class="border-t border-themed pt-3">' + sumRow(t('cart.total'), UI.fmt(total), true) + '</div></div>' +
+        '<div class="mt-5">' + freeHint + '</div>' +
+        '<button type="button" data-checkout class="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-500 text-sm font-semibold text-white transition hover:bg-brand-600">' + icon('credit-card', { size: 18 }) + t('cart.checkout') + '</button>' +
+        '<p class="mt-3 text-center text-xs text-muted">' + t('cart.mockNote') + '</p>' +
+        '<a href="loja.html" class="mt-4 flex h-11 w-full items-center justify-center rounded-lg border border-themed text-sm font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + t('cart.continueShopping') + '</a></div></div></div></div>';
+
+      // Quantity steppers per line.
+      items.forEach((l) => {
+        const key = 'cart-' + l.productId;
+        const dec = main.querySelector('[data-qty-dec="' + key + '"]');
+        const inc = main.querySelector('[data-qty-inc="' + key + '"]');
+        dec && dec.addEventListener('click', () => { Cart.decrement(l.productId); renderPage(); });
+        inc && inc.addEventListener('click', () => { Cart.increment(l.productId); renderPage(); });
+      });
+      main.querySelector('[data-clear]').addEventListener('click', () => { Cart.clear(); renderPage(); });
+      main.querySelector('[data-checkout]').addEventListener('click', () => {
+        const order = Shop.createOrder(Cart.items(), { tutorId: 1, fulfillment: 'delivery' });
+        Cart.clear();
+        placed = order;
+        UI.notify(t('cart.orderPlaced'), 'success');
+        renderPage();
+      });
+    };
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

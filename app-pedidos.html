@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+
+      const rows = st.orders.map((o) => {
+        const tutor = st.tutors.find((tt) => tt.id === o.tutorId);
+        return { id: o.id, code: o.code, customer: tutor ? tutor.name : '—', date: o.date, items: o.items.reduce((s, i) => s + i.qty, 0), total: o.total, status: o.status, _order: o };
+      });
+
+      const columns = [
+        { key: 'code', header: t('orders.columns.code'), render: (r) => '<span class="font-medium text-heading">' + r.code + '</span>' },
+        { key: 'customer', header: t('orders.columns.customer') },
+        { key: 'date', header: t('orders.columns.date'), render: (r) => UI.fmtDate(r.date) },
+        { key: 'items', header: t('orders.columns.items'), render: (r) => r.items },
+        { key: 'total', header: t('orders.columns.total'), render: (r) => UI.fmt(r.total) },
+        { key: 'status', header: t('orders.columns.status'), render: (r) => UI.statusPill(r.status, 'order') },
+        { header: t('orders.columns.actions'), sortable: false, render: (r) =>
+          '<button type="button" data-view-order="' + r.id + '" class="flex h-9 items-center gap-1.5 rounded-lg border border-themed px-3 text-xs font-medium text-body transition hover:bg-gray-50 dark:hover:bg-gray-800">' + icon('eye', { size: 14 }) + t('common.viewDetails') + '</button>' },
+      ];
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('orders.title'), subtitle: t('orders.subtitle') }) +
+        UI.dataTable({ id: 'orders-table', columns: columns, rows: rows, pageSize: 8, searchKeys: ['code', 'customer'] }) +
+        UI.drawer('order-drawer', { title: t('orders.title'), body: '<div data-order-body></div>' });
+
+      UI.renderTable('orders-table');
+
+      document.querySelectorAll('[data-view-order]').forEach((b) => b.addEventListener('click', () => openOrder(Number(b.getAttribute('data-view-order')))));
+    };
+
+    function openOrder(id) {
+      const t = UI.t, st = Shop.get();
+      const o = st.orders.find((x) => x.id === id);
+      if (!o) return;
+      const tutor = st.tutors.find((tt) => tt.id === o.tutorId);
+      const drawer = document.getElementById('order-drawer');
+      drawer.querySelector('h2').textContent = t('orders.detailTitle', { code: o.code });
+
+      const lines = o.items.map((it) =>
+        '<div class="flex items-center justify-between border-b border-themed py-3 last:border-0"><div><p class="text-sm font-medium text-heading">' + it.name + '</p><p class="text-xs text-muted">' + t('orders.qty') + ': ' + it.qty + ' · ' + UI.fmt(it.price) + '</p></div><span class="text-sm font-semibold text-heading">' + UI.fmt(it.price * it.qty) + '</span></div>'
+      ).join('');
+
+      drawer.querySelector('[data-order-body]').innerHTML =
+        '<div class="space-y-1 text-sm"><div class="flex justify-between"><span class="text-muted">' + t('orders.columns.customer') + '</span><span class="font-medium text-heading">' + (tutor ? tutor.name : '—') + '</span></div>' +
+        '<div class="flex justify-between"><span class="text-muted">' + t('orders.columns.date') + '</span><span class="font-medium text-heading">' + UI.fmtDateTime(o.date) + '</span></div>' +
+        '<div class="flex justify-between"><span class="text-muted">' + t('orders.fulfillment') + '</span><span class="font-medium text-heading">' + t('orders.fulfillments.' + o.fulfillment) + '</span></div>' +
+        '<div class="flex justify-between items-center"><span class="text-muted">' + t('orders.columns.status') + '</span>' + UI.statusPill(o.status, 'order') + '</div></div>' +
+        '<h3 class="mb-2 mt-6 text-sm font-semibold text-heading">' + t('orders.item') + '</h3><div class="surface-card rounded-xl border px-4">' + lines + '</div>' +
+        '<div class="mt-4 flex justify-between rounded-xl bg-brand-50 px-4 py-3 dark:bg-brand-500/10"><span class="text-base font-semibold text-heading">' + t('orders.total') + '</span><span class="text-lg font-bold text-brand-600 dark:text-brand-400">' + UI.fmt(o.total) + '</span></div>';
+
+      UI.openDrawer('order-drawer');
+    }
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

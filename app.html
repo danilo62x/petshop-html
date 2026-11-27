@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <title>Pet Shop — Loja &amp; Veterinária</title>
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js"></script>
+  <script src="assets/js/state.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ps.js"></script>
+  <script src="assets/js/query.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/i18n.js"></script>
+</head>
+<body data-shell="app" data-guard="true">
+  <div id="app"><div id="page"></div></div>
+
+  <script>
+    let charts = [];
+
+    window.renderPage = function () {
+      const t = UI.t, icon = UI.icon, st = Shop.get();
+      const user = Auth.getUser();
+      const m = Query.computeMetrics(st.orders, st.appointments);
+      const today = Query.todaysAppointments(st.appointments);
+      const low = Query.lowStock(st.products).slice(0, 5);
+      const best = Query.bestSellingFromOrders(st.orders, st.products, 5);
+
+      const kpis =
+        UI.kpiCard({ title: t('dashboard.kpis.revenue'), value: UI.fmt(m.revenue), icon: 'dollar', accent: 'brand', trend: 'up', trendValue: '11%' }) +
+        UI.kpiCard({ title: t('dashboard.kpis.today'), value: m.todayAppointments, icon: 'calendar', accent: 'info', trend: 'up', trendValue: '4%' }) +
+        UI.kpiCard({ title: t('dashboard.kpis.petsAttended'), value: m.petsAttended, icon: 'paw', accent: 'success', trend: 'up', trendValue: '6%' }) +
+        UI.kpiCard({ title: t('dashboard.kpis.productsSold'), value: m.productsSold, icon: 'shopping-bag', accent: 'warning', trend: 'up', trendValue: '9%' });
+
+      const todayList = today.length
+        ? '<div class="mt-4 space-y-3">' + today.slice(0, 6).map((a) => UI.appointmentRow(a)).join('') + '</div>'
+        : '<p class="mt-6 text-center text-sm text-muted">' + t('dashboard.noToday') + '</p>';
+
+      const lowList = low.length
+        ? '<ul class="mt-4 divide-themed">' + low.map((p) =>
+            '<li class="flex items-center gap-3 py-3"><img src="' + Data.productImage(p.photoSeed, 80) + '" class="h-10 w-10 rounded-lg object-cover" alt=""/><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-heading">' + p.name + '</p><p class="text-xs text-muted">' + t('categories.' + p.category) + '</p></div>' + UI.badge(t('stock.low', { count: p.stock }), 'warning') + '</li>'
+          ).join('') + '</ul>'
+        : '<p class="mt-6 text-center text-sm text-muted">' + t('dashboard.noLowStock') + '</p>';
+
+      const bestList = best.length
+        ? '<ul class="mt-4 space-y-4">' + best.map((b, i) =>
+            '<li class="flex items-center gap-3"><span class="text-sm font-bold text-muted">' + (i + 1) + '</span><img src="' + Data.productImage(b.product.photoSeed, 80) + '" class="h-9 w-9 rounded-lg object-cover" alt=""/><div class="min-w-0 flex-1"><p class="truncate text-sm font-medium text-heading">' + b.product.name + '</p><p class="text-xs text-muted">' + t('dashboard.unitsSold', { count: b.qty }) + '</p></div><span class="text-sm font-semibold text-brand-600 dark:text-brand-400">' + UI.fmt(b.product.price) + '</span></li>'
+          ).join('') + '</ul>'
+        : '';
+
+      document.getElementById('page').innerHTML =
+        UI.pageHeader({ title: t('dashboard.title'), subtitle: t('dashboard.welcome', { name: (user && user.name) || '' }) }) +
+        '<div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">' + kpis + '</div>' +
+        '<div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">' +
+        '<div class="surface-card rounded-2xl border p-5 xl:col-span-2"><h3 class="text-base font-semibold text-heading">' + t('dashboard.salesTitle') + '</h3><div class="mt-4" id="chart-sales"></div></div>' +
+        '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + t('dashboard.byServiceTitle') + '</h3><div class="mt-4" id="chart-service"></div></div>' +
+        '</div>' +
+        '<div class="mt-5 grid grid-cols-1 gap-5 xl:grid-cols-3">' +
+        '<div class="surface-card rounded-2xl border p-5 xl:col-span-2"><div class="flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.todayTitle') + '</h3><a href="app-agenda.html" class="text-sm font-medium text-brand-600 hover:text-brand-700">' + t('common.viewAll') + '</a></div>' + todayList + '</div>' +
+        '<div class="space-y-5"><div class="surface-card rounded-2xl border p-5"><div class="flex items-center justify-between"><h3 class="text-base font-semibold text-heading">' + t('dashboard.lowStockTitle') + '</h3><a href="app-produtos.html" class="text-sm font-medium text-brand-600 hover:text-brand-700">' + t('common.viewAll') + '</a></div>' + lowList + '</div>' +
+        '<div class="surface-card rounded-2xl border p-5"><h3 class="text-base font-semibold text-heading">' + t('dashboard.bestSellersTitle') + '</h3>' + bestList + '</div></div>' +
+        '</div>';
+
+      renderCharts();
+    };
+
+    function renderCharts() {
+      if (typeof ApexCharts === 'undefined') return;
+      charts.forEach((c) => c.destroy());
+      charts = [];
+      const t = UI.t, st = Shop.get();
+      const dark = UIState.get().darkMode;
+      const baseText = dark ? '#98a2b3' : '#667085';
+      const grid = dark ? '#1f2937' : '#e4e7ec';
+      const common = {
+        chart: { fontFamily: 'Outfit, sans-serif', toolbar: { show: false }, foreColor: baseText },
+        grid: { borderColor: grid, strokeDashArray: 3 },
+        dataLabels: { enabled: false },
+        tooltip: { theme: dark ? 'dark' : 'light' },
+      };
+
+      const series = Query.salesSeries(12);
+      const salesEl = document.getElementById('chart-sales');
+      if (salesEl) {
+        const c = new ApexCharts(salesEl, Object.assign({}, common, {
+          chart: Object.assign({}, common.chart, { type: 'area', height: 300 }),
+          series: [{ name: t('dashboard.legendSales'), data: series.revenue }],
+          xaxis: { categories: series.categories },
+          yaxis: { labels: { formatter: (v) => UI.fmtCompact(v) } },
+          stroke: { curve: 'smooth', width: 2 },
+          fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05 } },
+          legend: { show: false },
+          colors: ['#465fff'],
+        }));
+        c.render();
+        charts.push(c);
+      }
+
+      const byService = Query.appointmentsByService(st.appointments, st.services);
+      const svcEl = document.getElementById('chart-service');
+      if (svcEl) {
+        const c = new ApexCharts(svcEl, Object.assign({}, common, {
+          chart: Object.assign({}, common.chart, { type: 'donut', height: 300 }),
+          series: byService.map((x) => x.count),
+          labels: byService.map((x) => x.service.name),
+          legend: { show: true, position: 'bottom' },
+          colors: ['#465fff', '#0ba5ec', '#12b76a', '#f79009', '#7592ff', '#f04438'],
+          plotOptions: { pie: { donut: { size: '68%' } } },
+        }));
+        c.render();
+        charts.push(c);
+      }
+    }
+
+    window.onThemeChange = renderCharts;
+  </script>
+  <script src="assets/js/layout.js"></script>
+</body>
+</html>

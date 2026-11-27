@@ -1,0 +1,487 @@
+{
+  "brand": "Pet Vida",
+  "common": {
+    "search": "Buscar",
+    "noResults": "Nenhum resultado encontrado",
+    "previous": "Anterior",
+    "next": "Próximo",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "viewAll": "Ver todos",
+    "viewDetails": "Ver detalhes",
+    "close": "Fechar",
+    "confirm": "Confirmar",
+    "back": "Voltar",
+    "continue": "Continuar",
+    "theme": "Tema",
+    "loading": "Carregando...",
+    "all": "Todos",
+    "minutes": "min",
+    "step": "Passo",
+    "new": "Novo",
+    "bestseller": "Mais vendido",
+    "showing": "Mostrando {{from}}–{{to}} de {{total}}"
+  },
+  "nav": {
+    "home": "Início",
+    "shop": "Loja",
+    "services": "Serviços",
+    "about": "Sobre",
+    "contact": "Contato",
+    "cart": "Carrinho",
+    "login": "Entrar",
+    "register": "Criar conta",
+    "book": "Agendar",
+    "dashboard": "Painel"
+  },
+  "appNav": {
+    "main": "Principal",
+    "clinic": "Clínica",
+    "store": "Loja",
+    "account": "Conta",
+    "dashboard": "Dashboard",
+    "agenda": "Agenda",
+    "pets": "Pets",
+    "products": "Produtos & Estoque",
+    "orders": "Pedidos",
+    "settings": "Configurações",
+    "collapse": "Recolher",
+    "logout": "Sair",
+    "searchPlaceholder": "Buscar pets, produtos, pedidos...",
+    "notifications": "Notificações",
+    "proTitle": "Plano PRO",
+    "proDesc": "Relatórios avançados e lembretes automáticos",
+    "viewPlans": "Ver planos"
+  },
+  "notifications": {
+    "newAppointment": "Novo agendamento: {{name}}",
+    "lowStock": "Estoque baixo: {{name}}",
+    "newOrder": "Novo pedido: {{name}}"
+  },
+  "cookie": {
+    "title": "Usamos cookies",
+    "desc": "Usamos cookies para melhorar sua experiência de navegação.",
+    "policy": "Política de privacidade",
+    "accept": "Aceitar",
+    "decline": "Recusar"
+  },
+  "species": {
+    "all": "Todos os pets",
+    "dog": "Cães",
+    "cat": "Gatos",
+    "other": "Outros"
+  },
+  "categories": {
+    "racao": "Ração",
+    "petiscos": "Petiscos",
+    "higiene": "Higiene",
+    "brinquedos": "Brinquedos",
+    "acessorios": "Acessórios",
+    "medicamentos": "Medicamentos"
+  },
+  "stock": {
+    "in": "{{count}} em estoque",
+    "low": "Estoque baixo ({{count}})",
+    "out": "Esgotado"
+  },
+  "appointments": {
+    "statuses": {
+      "scheduled": "Agendado",
+      "in_progress": "Em atendimento",
+      "completed": "Concluído",
+      "cancelled": "Cancelado"
+    }
+  },
+  "orders": {
+    "title": "Pedidos",
+    "subtitle": "Acompanhe os pedidos da loja",
+    "columns": {
+      "code": "Pedido",
+      "customer": "Cliente",
+      "date": "Data",
+      "items": "Itens",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "statuses": {
+      "pending": "Pendente",
+      "paid": "Pago",
+      "shipped": "Enviado",
+      "delivered": "Entregue",
+      "cancelled": "Cancelado"
+    },
+    "fulfillment": "Entrega",
+    "fulfillments": {
+      "delivery": "Entrega em domicílio",
+      "pickup": "Retirada na loja"
+    },
+    "detailTitle": "Pedido {{code}}",
+    "item": "Item",
+    "qty": "Qtd",
+    "unitPrice": "Preço un.",
+    "lineTotal": "Subtotal",
+    "total": "Total"
+  },
+  "home": {
+    "heroBadge": "Tudo para o seu melhor amigo",
+    "heroTitle": "Loja pet e clínica veterinária num só lugar",
+    "heroSubtitle": "Ração, acessórios, banho & tosa e atendimento veterinário com carinho. Compre online ou agende um serviço.",
+    "heroShop": "Ir às compras",
+    "heroBook": "Agendar serviço",
+    "statsPets": "Pets atendidos",
+    "statsRating": "Avaliação média",
+    "statsYears": "Anos de experiência",
+    "cardTitle": "Veterinários certificados",
+    "cardDesc": "Equipe especializada e apaixonada",
+    "categoriesTitle": "Categorias da loja",
+    "categoriesSubtitle": "Encontre tudo que seu pet precisa",
+    "featuredTitle": "Produtos em destaque",
+    "featuredSubtitle": "Os queridinhos da nossa loja",
+    "servicesTitle": "Nossos serviços",
+    "servicesSubtitle": "Banho, tosa, consulta e vacinação",
+    "testimonialsTitle": "O que os tutores dizem",
+    "testimonial1": "Atendimento impecável! O Thor adorou o banho e a equipe é super atenciosa.",
+    "testimonial2": "Compro a ração do Bidu sempre por aqui. Entrega rápida e preço justo.",
+    "testimonial3": "A consulta da Mel foi muito completa. Recomendo de olhos fechados!",
+    "tutorOf": "Tutor(a) de {{pet}}",
+    "ctaTitle": "Cuide do seu pet hoje mesmo",
+    "ctaSubtitle": "Agende um serviço ou faça suas compras com entrega rápida.",
+    "ctaBook": "Agendar agora",
+    "ctaShop": "Ver a loja"
+  },
+  "shop": {
+    "title": "Loja",
+    "subtitle": "Produtos selecionados para cães, gatos e outros pets",
+    "searchPlaceholder": "Buscar produto ou marca...",
+    "allSpecies": "Todas as espécies",
+    "resultsCount": "{{count}} produto(s)",
+    "emptyTitle": "Nenhum produto encontrado",
+    "emptyDesc": "Tente ajustar a busca ou os filtros.",
+    "sort": {
+      "relevance": "Relevância",
+      "priceAsc": "Menor preço",
+      "priceDesc": "Maior preço",
+      "name": "Nome (A–Z)"
+    }
+  },
+  "product": {
+    "added": "Produto adicionado ao carrinho!",
+    "addToCart": "Adicionar",
+    "goToCart": "Ir ao carrinho",
+    "notFound": "Produto não encontrado",
+    "backToShop": "Voltar à loja",
+    "related": "Você também pode gostar",
+    "benefitDelivery": "Entrega rápida",
+    "benefitOriginal": "Produto original",
+    "benefitReturn": "Troca facilitada"
+  },
+  "services": {
+    "title": "Nossos serviços",
+    "subtitle": "Banho, tosa, consultas e vacinação com profissionais qualificados.",
+    "book": "Agendar",
+    "howTitle": "Como funciona",
+    "steps": {
+      "choose": { "title": "Escolha o serviço", "text": "Selecione o serviço ideal para o seu pet." },
+      "schedule": { "title": "Marque o horário", "text": "Escolha o pet, a data e o melhor horário." },
+      "enjoy": { "title": "Traga seu pet", "text": "É só comparecer no horário marcado e relaxar." }
+    }
+  },
+  "booking": {
+    "title": "Agendar serviço",
+    "subtitle": "Siga os passos para concluir o agendamento",
+    "steps": {
+      "service": "Serviço",
+      "pet": "Pet",
+      "datetime": "Data e hora",
+      "confirm": "Confirmação"
+    },
+    "chooseService": "Escolha o serviço",
+    "choosePet": "Escolha o pet",
+    "chooseDate": "Escolha a data",
+    "chooseTime": "Horários disponíveis",
+    "selectDateFirst": "Selecione uma data para ver os horários",
+    "summary": "Resumo",
+    "summaryService": "Serviço",
+    "summaryPet": "Pet",
+    "summaryDate": "Data",
+    "summaryTime": "Horário",
+    "summaryDuration": "Duração",
+    "summaryTotal": "Total",
+    "confirmButton": "Confirmar agendamento",
+    "successTitle": "Agendamento confirmado!",
+    "successDesc": "Enviamos os detalhes para o seu e-mail. Até breve!",
+    "goShop": "Ir às compras",
+    "bookAnother": "Fazer outro agendamento",
+    "created": "Agendamento criado com sucesso!"
+  },
+  "cart": {
+    "title": "Carrinho",
+    "summary": "Resumo do pedido",
+    "subtotal": "Subtotal",
+    "shipping": "Frete",
+    "free": "Grátis",
+    "total": "Total",
+    "checkout": "Finalizar compra",
+    "clear": "Limpar carrinho",
+    "continueShopping": "Continuar comprando",
+    "startShopping": "Começar a comprar",
+    "emptyTitle": "Seu carrinho está vazio",
+    "emptyDesc": "Adicione produtos da loja para continuar.",
+    "freeShippingHint": "Faltam {{value}} para o frete grátis!",
+    "checkoutNote": "Pagamento simulado para demonstração.",
+    "mockNote": "Checkout simulado — nenhum pagamento real é processado.",
+    "orderPlaced": "Pedido realizado com sucesso!",
+    "confirmedTitle": "Pedido confirmado!",
+    "confirmedDesc": "Seu pedido {{code}} foi recebido e está sendo preparado."
+  },
+  "pets": {
+    "subtitle": "Pets cadastrados, vacinas e prontuário",
+    "age": "Idade",
+    "weight": "Peso",
+    "tutor": "Tutor(a)",
+    "sex": "Sexo",
+    "ageYears": "{{count}} ano",
+    "ageYears_other": "{{count}} anos",
+    "ageMonths": "{{count}} mês",
+    "ageMonths_other": "{{count}} meses",
+    "sexes": { "male": "Macho", "female": "Fêmea" },
+    "columns": {
+      "pet": "Pet",
+      "tutor": "Tutor(a)",
+      "age": "Idade",
+      "weight": "Peso",
+      "allergies": "Alergias",
+      "actions": "Ações"
+    },
+    "view": "Ver ficha",
+    "record": "Prontuário",
+    "allergiesTitle": "Alergias",
+    "conditions": "Condições / observações",
+    "vaccines": "Vacinas",
+    "openRecord": "Abrir prontuário ({{count}})"
+  },
+  "record": {
+    "title": "Prontuário",
+    "notFound": "Pet não encontrado",
+    "allergyAlert": "Alergias:",
+    "noAllergies": "Sem alergias registradas",
+    "tabs": {
+      "consults": "Consultas",
+      "vaccines": "Vacinas"
+    },
+    "timeline": {
+      "title": "Histórico de consultas",
+      "empty": "Nenhuma consulta registrada",
+      "emptyDesc": "As evoluções clínicas aparecerão aqui."
+    }
+  },
+  "evolution": {
+    "newTitle": "Nova evolução",
+    "complaint": "Queixa / motivo",
+    "complaintPlaceholder": "Motivo da consulta relatado pelo tutor",
+    "exam": "Exame físico",
+    "examPlaceholder": "Achados do exame clínico (mucosas, temperatura, ausculta...)",
+    "diagnosis": "Diagnóstico",
+    "diagnosisPlaceholder": "Diagnóstico ou suspeita clínica",
+    "prescription": "Prescrição / conduta",
+    "prescriptionPlaceholder": "Medicações, recomendações e retorno",
+    "weight": "Peso (kg)",
+    "save": "Salvar evolução",
+    "saved": "Evolução registrada!",
+    "draftHint": "Rascunho salvo automaticamente",
+    "errors": {
+      "complaint": "Informe a queixa",
+      "diagnosis": "Informe o diagnóstico",
+      "prescription": "Informe a conduta"
+    }
+  },
+  "vaccines": {
+    "title": "Carteirinha de vacinação",
+    "applied": "Aplicada em",
+    "next": "Próxima dose",
+    "nextDose": "Em dia",
+    "overdue": "Atrasada",
+    "vet": "Veterinário(a)",
+    "batch": "Lote",
+    "empty": "Nenhuma vacina registrada",
+    "emptyDesc": "As vacinas aplicadas aparecerão na carteirinha."
+  },
+  "auth": {
+    "loginTitle": "Bem-vindo de volta",
+    "loginSubtitle": "Acesse a gestão da loja e da clínica",
+    "registerTitle": "Crie sua conta",
+    "registerSubtitle": "Gerencie sua loja pet e clínica veterinária",
+    "name": "Nome completo",
+    "email": "E-mail",
+    "password": "Senha",
+    "remember": "Lembrar de mim",
+    "forgot": "Esqueceu a senha?",
+    "loginCta": "Entrar",
+    "registerCta": "Criar conta",
+    "loggingIn": "Entrando...",
+    "noAccount": "Não tem uma conta?",
+    "hasAccount": "Já tem uma conta?",
+    "loginError": "Não foi possível entrar. Verifique seus dados.",
+    "loginSuccess": "Login realizado com sucesso!",
+    "registerSuccess": "Conta criada com sucesso!",
+    "demoTitle": "Conta demonstração",
+    "demoHint": "Qualquer e-mail e senha também funcionam."
+  },
+  "about": {
+    "title": "Sobre nós",
+    "subtitle": "Cuidando de cães, gatos e seus tutores desde 2010.",
+    "missionText": "Unimos uma loja pet completa a uma clínica veterinária de confiança, com produtos de qualidade e atendimento humano e profissional para o bem-estar do seu melhor amigo.",
+    "valuesTitle": "Nossos valores",
+    "value1Title": "Amor pelos animais",
+    "value1Text": "Tratamos cada pet como se fosse nosso.",
+    "value2Title": "Cuidado veterinário",
+    "value2Text": "Equipe clínica certificada e estrutura moderna.",
+    "value3Title": "Confiança",
+    "value3Text": "Mais de uma década ao lado das famílias.",
+    "statsYears": "Anos de história",
+    "statsPets": "Pets atendidos",
+    "statsRating": "Avaliação"
+  },
+  "contact": {
+    "title": "Entre em contato",
+    "subtitle": "Estamos à disposição para tirar suas dúvidas.",
+    "formTitle": "Envie uma mensagem",
+    "infoTitle": "Informações de contato",
+    "address": "Endereço",
+    "addressValue": "Av. dos Animais, 1000 — São Paulo, SP",
+    "phone": "Telefone",
+    "phoneValue": "+55 11 4000-2000",
+    "email": "E-mail",
+    "emailValue": "contato@petvida.com",
+    "hours": "Horário de atendimento",
+    "hoursValue": "Seg a Sáb, 8h às 19h",
+    "name": "Nome",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "success": "Mensagem enviada! Em breve entraremos em contato.",
+    "errors": {
+      "name": "Informe seu nome",
+      "email": "Informe um e-mail válido",
+      "message": "Escreva sua mensagem"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Olá, {{name}}! Veja o resumo da loja e da clínica.",
+    "kpis": {
+      "revenue": "Receita total",
+      "today": "Agendamentos hoje",
+      "petsAttended": "Pets atendidos",
+      "productsSold": "Produtos vendidos"
+    },
+    "salesTitle": "Vendas no período",
+    "legendSales": "Receita",
+    "byServiceTitle": "Por serviço",
+    "todayTitle": "Agenda de hoje",
+    "noToday": "Nenhum agendamento para hoje.",
+    "lowStockTitle": "Estoque baixo",
+    "noLowStock": "Todos os produtos com estoque saudável.",
+    "bestSellersTitle": "Mais vendidos",
+    "unitsSold": "{{count}} un"
+  },
+  "agenda": {
+    "title": "Agenda",
+    "subtitle": "Banho, tosa, consultas e vacinas do dia e da semana",
+    "dayView": "Dia",
+    "weekView": "Semana",
+    "total": "Total",
+    "record": "Prontuário",
+    "start": "Iniciar",
+    "complete": "Concluir",
+    "startedToast": "Atendimento iniciado.",
+    "completedToast": "Atendimento concluído.",
+    "empty": "Nenhum agendamento neste período",
+    "emptyDesc": "Os agendamentos aparecerão aqui."
+  },
+  "products": {
+    "title": "Produtos & Estoque",
+    "subtitle": "Gerencie o catálogo e o estoque da loja",
+    "new": "Novo produto",
+    "newTitle": "Cadastrar produto",
+    "editTitle": "Editar produto",
+    "columns": {
+      "product": "Produto",
+      "category": "Categoria",
+      "price": "Preço",
+      "stock": "Estoque",
+      "status": "Status",
+      "actions": "Ações"
+    },
+    "fields": {
+      "name": "Nome do produto",
+      "brand": "Marca",
+      "category": "Categoria",
+      "species": "Espécie",
+      "price": "Preço (R$)",
+      "stock": "Estoque",
+      "reorderLevel": "Estoque mínimo",
+      "description": "Descrição"
+    },
+    "created": "Produto cadastrado!",
+    "updated": "Produto atualizado!",
+    "errors": {
+      "name": "Informe o nome",
+      "brand": "Informe a marca",
+      "price": "Informe um preço válido",
+      "stock": "Informe o estoque"
+    }
+  },
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Gerencie seu perfil e as preferências do negócio",
+    "tabs": {
+      "profile": "Perfil",
+      "business": "Loja / Clínica",
+      "notifications": "Notificações"
+    },
+    "profile": {
+      "name": "Nome",
+      "email": "E-mail",
+      "phone": "Telefone",
+      "save": "Salvar alterações",
+      "saved": "Perfil atualizado!"
+    },
+    "business": {
+      "name": "Nome do negócio",
+      "address": "Endereço",
+      "openTime": "Abertura",
+      "closeTime": "Fechamento",
+      "save": "Salvar",
+      "saved": "Dados do negócio atualizados!"
+    },
+    "notifications": {
+      "email": "Notificações por e-mail",
+      "emailDesc": "Receba avisos de novos agendamentos e pedidos",
+      "push": "Notificações push",
+      "pushDesc": "Alertas no navegador em tempo real",
+      "reminders": "Lembretes de serviço",
+      "remindersDesc": "Enviar lembrete ao tutor antes do horário",
+      "marketing": "Novidades e promoções",
+      "marketingDesc": "Receba dicas e ofertas da plataforma",
+      "saved": "Preferências salvas!"
+    }
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "desc": "A página que você procura não existe ou foi movida.",
+    "home": "Voltar ao início",
+    "dashboard": "Ir para o painel"
+  },
+  "footer": {
+    "tagline": "Loja pet e clínica veterinária para o bem-estar do seu melhor amigo.",
+    "shop": "Loja",
+    "company": "Empresa",
+    "legal": "Legal",
+    "privacy": "Privacidade",
+    "terms": "Termos de uso",
+    "rights": "Todos os direitos reservados."
+  }
+}
